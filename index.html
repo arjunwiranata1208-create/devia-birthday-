@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10050a">
+<title>For Devia Anjani</title>
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#090306}
+body{
+  margin:0;min-height:100svh;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#32131f 0%,#17080e 48%,#070306 100%);
+  font-family:Georgia,'Times New Roman',serif;color:#fff;
+}
+.scene{
+  position:relative;width:100%;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:8vh 0 28px;overflow:hidden;
+}
+.moon{position:absolute;top:5vh;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:#fff1dc;box-shadow:0 0 35px #ffd7bd55;opacity:.8}
+.message{
+  position:relative;z-index:2;width:min(90%,560px);
+  text-align:center;opacity:0;animation:show 1.5s 4.9s forwards;
+  background:#13070cdd;border:1px solid #ffffff20;border-radius:28px;
+  padding:23px 19px 20px;backdrop-filter:blur(6px);
+  box-shadow:0 10px 40px #0008;
+}
+.message h1{margin:0 0 15px;color:#ff9bb8;font-size:clamp(24px,6vw,34px);letter-spacing:1.4px;font-weight:600}
+.message h1:after{content:"";display:block;width:92px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#d98aa3,transparent)}
+.message p{margin:10px 0;font-size:clamp(15px,3.8vw,19px);line-height:1.48}
+.message .closing{margin-top:19px;color:#ff9bb8;font-weight:bold;font-style:italic;font-size:clamp(19px,5vw,25px);letter-spacing:.3px}
+.message .closing:after{content:"";display:block;width:92px;height:1px;margin:15px auto 0;background:linear-gradient(90deg,transparent,#d98aa3,transparent)}
+.flower{
+  position:relative;flex:0 0 390px;width:230px;height:390px;
+  margin-top:35px;transform-origin:bottom center;animation:sway 5s 4.6s ease-in-out infinite;
+}
+.stem{position:absolute;bottom:0;left:50%;width:8px;height:285px;background:linear-gradient(#285c35,#163b22);border-radius:10px;transform:translateX(-50%) scaleY(0);transform-origin:bottom;animation:grow 2.4s .3s ease-out forwards}
+.leaf{position:absolute;width:82px;height:38px;background:#285d34;border-radius:100% 0 100% 0;opacity:0;animation:leafIn .8s ease forwards}
+.leaf.one{left:28px;bottom:105px;transform:rotate(-25deg);animation-delay:1.7s}
+.leaf.two{right:18px;bottom:155px;transform:scaleX(-1) rotate(-25deg);animation-delay:1.95s}
+.bloom{position:absolute;left:50%;bottom:258px;width:150px;height:150px;transform:translate(-50%,20px) scale(.05);animation:bloom 2.2s 2.35s cubic-bezier(.2,.8,.2,1) forwards}
+.petal{position:absolute;left:50%;top:50%;width:58px;height:88px;border-radius:60% 60% 45% 45%;background:linear-gradient(145deg,#ff8da5,#d52b68);transform-origin:50% 100%;box-shadow:0 0 18px #ff477655}
+.p1{transform:translate(-50%,-100%) rotate(0deg)}.p2{transform:translate(-50%,-100%) rotate(45deg)}
+.p3{transform:translate(-50%,-100%) rotate(90deg)}.p4{transform:translate(-50%,-100%) rotate(135deg)}
+.p5{transform:translate(-50%,-100%) rotate(180deg)}.p6{transform:translate(-50%,-100%) rotate(225deg)}
+.p7{transform:translate(-50%,-100%) rotate(270deg)}.p8{transform:translate(-50%,-100%) rotate(315deg)}
+.center{position:absolute;left:50%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:#ffd36b;box-shadow:0 0 18px #ffd36b}
+.ground{position:absolute;bottom:-30px;width:170%;height:75px;background:#090507;border-radius:50% 50% 0 0;pointer-events:none}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.falling{position:absolute;top:-35px;width:13px;height:21px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#ff9ab5,#d83b72);opacity:0;filter:drop-shadow(0 0 5px #ff6c9b88);animation:fall 7s linear infinite;animation-play-state:paused}
+.falling:nth-child(1){left:7%;animation-delay:6.5s;animation-duration:8s}
+.falling:nth-child(2){left:19%;width:10px;height:17px;animation-delay:7.4s;animation-duration:9s}
+.falling:nth-child(3){left:32%;animation-delay:8.1s;animation-duration:7.5s}
+.falling:nth-child(4){left:46%;width:11px;height:18px;animation-delay:6.9s;animation-duration:8.8s}
+.falling:nth-child(5){left:61%;animation-delay:9s;animation-duration:7.8s}
+.falling:nth-child(6){left:75%;width:10px;height:16px;animation-delay:7.8s;animation-duration:9.2s}
+.falling:nth-child(7){left:89%;animation-delay:8.6s;animation-duration:8.2s}
+.falling:nth-child(8){left:25%;animation-delay:11s;animation-duration:8.5s}
+.falling:nth-child(9){left:82%;animation-delay:12s;animation-duration:7.7s}
+@keyframes grow{to{transform:translateX(-50%) scaleY(1)}}
+@keyframes leafIn{to{opacity:1}}
+@keyframes bloom{0%{transform:translate(-50%,20px) scale(.05);filter:blur(5px)}70%{transform:translate(-50%,0) scale(1.08);filter:blur(0)}100%{transform:translate(-50%,0) scale(1)}}
+@keyframes show{to{opacity:1}}
+@keyframes fall{0%{opacity:0;transform:translate3d(0,-25px,0) rotate(0deg)}8%{opacity:.9}50%{transform:translate3d(35px,55vh,0) rotate(260deg)}100%{opacity:0;transform:translate3d(-25px,110vh,0) rotate(560deg)}}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@media(max-height:760px){.scene{padding-top:28px}.flower{margin-top:22px;transform:scale(.88);transform-origin:top center;flex-basis:350px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="moon"></div>
+  <div class="petals" aria-hidden="true">
+    <span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span><span class="falling"></span>
+  </div>
+  <section class="message">
+    <h1>DEVIA ANJANI</h1>
+    <p>“mmm... selamat ulangtahun ke 20 yaa... buset kepala 2 aja xixixi 😁</p>
+    <p>semoga..... apa ya😅, semoga sukses dapat hasil yang sepadan dengan perjuangannya selama ini entah itu segi pekerjaan, pencapaian tertentu dll, semoga makin bijak dalam mengambil keputusan-keputusan besar selanjutnya, semoga selalu dalam lindungan Ida Sang hyang Widhi Wasa.. semoga hal-hal yang baik datang dari segala penjuru.</p>
+    <p>itu aja sihh.. maaf sebelumnya ya so sok asik😂, tapi... kt nd ad mksd lebe cuma pngen ucapin aja btw sulit lo codingnya😭😭, ehh terakhir semoga langgeng yaa..😎</p>
+    <p>ehh masi ada deh yang terakhir banget Boboiboy Movie 3 cokk udah mau rilis🔥🔥 nah kan sok asik lagi🤣..</p>
+    <p class="closing">happy birthday dee</p>
+  </section>
+  <div class="flower" aria-label="Bunga pink yang sedang mekar">
+    <div class="stem"></div>
+    <div class="leaf one"></div><div class="leaf two"></div>
+    <div class="bloom">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div>
+      <div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div>
+      <div class="center"></div>
+    </div>
+  </div>
+  <div class="ground"></div>
+</main>
+</body>
+</html>
